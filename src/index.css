@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.cockpit-shell {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cockpit-number {
+  font-family: "DIN Alternate", "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.cockpit-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cockpit-panel-title::before {
+  width: 3px;
+  height: 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #67e8f9, #0284c7);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+  content: "";
+}
+
+.department-cockpit {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dept-panel {
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(6, 30, 70, 0.97), rgba(4, 22, 52, 0.97));
+  box-shadow:
+    inset 0 0 20px rgba(14, 116, 255, 0.07),
+    0 5px 16px rgba(0, 0, 0, 0.14);
+}
+
+.dept-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.dept-panel-title::before {
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #67e8f9, #0284c7);
+  box-shadow: 0 0 9px rgba(34, 211, 238, 0.72);
+  content: "";
+}
+
+.disease-detail-shell {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.disease-detail-shell button {
+  font-size: 10px !important;
+  line-height: 1.2;
+}
+
+.disease-summary-panel {
+  box-shadow:
+    inset 0 0 18px rgba(14, 116, 255, 0.08),
+    0 6px 18px rgba(2, 18, 46, 0.14);
+}
+
+.disease-metric-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.disease-metric-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0ea5e9, rgba(14, 165, 233, 0.08));
+  content: "";
+}
+
+.disease-analysis-table thead th {
+  border-color: #243651 !important;
+  background: #0a1c38 !important;
+  color: #dbeafe !important;
+  padding: 9px 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em;
+}
+
+.disease-analysis-table tbody td {
+  border-color: #e2e8f0 !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.disease-analysis-table tbody tr:hover td {
+  background: #f8fbff !important;
+}
+
+.disease-analysis-table .disease-total-row td {
+  border-color: #cce7ef !important;
+  background: #eefbfc !important;
+  color: #0e7490 !important;
+  font-size: 13px !important;
+}
+
+.disease-analysis-table tbody tr[data-variance="good"] td:first-child {
+  box-shadow: inset 3px 0 0 #10b981;
+  color: #047857 !important;
+}
+
+.disease-analysis-table tbody tr[data-variance="risk"] td:first-child,
+.disease-analysis-table tbody tr[data-variance="high"] td:first-child {
+  box-shadow: inset 3px 0 0 #f97316;
+  color: #9a3412 !important;
+}
+
+.disease-analysis-table tbody td:nth-child(9) {
+  background: #fff7ed !important;
+  color: #c2410c !important;
+}
+
+.disease-analysis-table tbody td:nth-child(13) {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.disease-analysis-table .disease-doctor-row td {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  font-size: 11px !important;
+}
+
+.disease-analysis-table button {
+  font-size: 11px;
+}
+
+.disease-analysis-table tbody tr[data-focus="true"] td {
+  background: #fff7f7 !important;
+  color: #7f1d1d !important;
+}
+
+.disease-analysis-table tbody tr[data-focus="true"] td:first-child {
+  box-shadow: inset 4px 0 0 #e11d48;
+  background: #fff1f2 !important;
+  color: #9f1239 !important;
+}
+
+.disease-analysis-table tbody tr[data-focus="true"] td:nth-child(9),
+.disease-analysis-table tbody tr[data-focus="true"] td:nth-child(13),
+.disease-analysis-table tbody tr[data-focus="true"] td:nth-child(14) {
+  background: #ffe4e6 !important;
+  color: #9f1239 !important;
+}
+
+.disease-analysis-table tbody tr[data-focus="true"]:hover td {
+  background: #fff1f2 !important;
+}
+
+.disease-suggestion-card {
+  border-left-width: 3px !important;
+  background: #f8fafc !important;
+}
+
+.disease-suggestion-card:nth-child(1) {
+  border-left-color: #0ea5e9 !important;
+}
+
+.disease-suggestion-card:nth-child(2) {
+  border-left-color: #f59e0b !important;
+}
+
+.disease-suggestion-card:nth-child(3) {
+  border-left-color: #f43f5e !important;
+}
+
+.charge-ledger-panel {
+  overflow: hidden;
+  border-color: #dbe4f0 !important;
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.charge-ledger-table thead th {
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.charge-ledger-table tbody td {
+  border-bottom: 1px solid #edf2f7;
+  padding: 12px;
+  vertical-align: top;
+}
+
+.charge-ledger-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.charge-ledger-table tbody tr:hover td {
+  background: #fbfdff;
+}
