@@ -22,7 +22,6 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { fetchGraphAuditItems, fetchGraphHealth } from './api/graph';
 
 const auditItems = [
   {
@@ -307,31 +306,6 @@ const createMockDisease = ({
     patientOffset,
   }),
 });
-
-const mergeAuditItemsWithGraph = (currentItems, graphItems) => {
-  const graphItemsById = new Map(graphItems.map((item) => [item.id, item]));
-
-  return currentItems.map((item) => {
-    const graphItem = graphItemsById.get(item.id);
-
-    if (!graphItem) {
-      return item;
-    }
-
-    return {
-      ...item,
-      aiCoef: typeof graphItem.aiCoef === 'number' ? graphItem.aiCoef : item.aiCoef,
-      aiReasoning: {
-        ...item.aiReasoning,
-        ...graphItem.aiReasoning,
-        links:
-          Array.isArray(graphItem.aiReasoning?.links) && graphItem.aiReasoning.links.length > 0
-            ? graphItem.aiReasoning.links
-            : item.aiReasoning.links,
-      },
-    };
-  });
-};
 
 const departmentDiseaseBoards = [
   {
@@ -923,13 +897,6 @@ export default function DIPAuditCenter() {
   const [selectedCockpitDepartmentName, setSelectedCockpitDepartmentName] = useState(null);
   const [expandedGroupId, setExpandedGroupId] = useState('group-c');
   const [drawerPatients, setDrawerPatients] = useState(mockPatients);
-  const [graphState, setGraphState] = useState({
-    status: 'loading',
-    message: '正在检测 Neo4j 图谱服务...',
-    configured: false,
-    database: 'neo4j',
-  });
-  const [graphLastSync, setGraphLastSync] = useState(null);
   const [activeAnalysisDetail, setActiveAnalysisDetail] = useState(null);
   const [activeTrendPoint, setActiveTrendPoint] = useState(null);
   const [assistantOpen, setAssistantOpen] = useState(false);
@@ -961,63 +928,12 @@ export default function DIPAuditCenter() {
     setExpandedAI(null);
   };
 
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadGraphContext = async () => {
-      try {
-        const health = await fetchGraphHealth();
-
-        if (cancelled) {
-          return;
-        }
-
-        setGraphState(health);
-
-        if (!health.ok) {
-          return;
-        }
-
-        const graphPayload = await fetchGraphAuditItems(auditItems);
-
-        if (cancelled) {
-          return;
-        }
-
-        setItems((currentItems) => mergeAuditItemsWithGraph(currentItems, graphPayload.items || []));
-        setGraphLastSync(
-          new Date().toLocaleString('zh-CN', {
-            hour12: false,
-          })
-        );
-      } catch (error) {
-        if (cancelled) {
-          return;
-        }
-
-        setGraphState({
-          status: 'error',
-          configured: true,
-          database: 'neo4j',
-          message: error.message,
-        });
-      }
-    };
-
-    loadGraphContext();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const currentDepartment =
     departmentDiseaseBoards.find((department) => department.id === selectedDepartmentId) ??
     departmentDiseaseBoards[0];
   const currentDisease =
     currentDepartment.diseases.find((disease) => disease.id === selectedDiseaseId) ??
     currentDepartment.diseases[0];
-  const graphEnhancedAlertCount = items.filter((item) => item.aiReasoning?.source === 'neo4j').length;
   const variancePriority = {
     high: 3,
     risk: 2,
@@ -1237,12 +1153,10 @@ export default function DIPAuditCenter() {
         normalizedQuestion.includes('neo4j') ||
         normalizedQuestion.includes('知识')
       ) {
-        return graphState.ok
-          ? `Neo4j 图谱已接入，当前数据库为 ${graphState.database}，本页已有 ${graphEnhancedAlertCount} 个审核项读到了图谱证据。`
-          : `当前图谱未接通，状态为 ${graphState.status ?? 'unknown'}，页面仍在使用内置 mock 审核证据。`;
+        return '当前版本为纯前端演示，知识依据直接使用内置 mock 证据展示，不再依赖 Neo4j 或后端接口。';
       }
 
-      return `当前审核中心共有 ${items.length} 个项目，其中重点干预 ${alertItems.length} 个、常规路径相符 ${successItems.length} 个。你也可以继续问我待处理数、最大系数差异项，或者图谱是否已接通。`;
+      return `当前审核中心共有 ${items.length} 个项目，其中重点干预 ${alertItems.length} 个、常规路径相符 ${successItems.length} 个。你也可以继续问我待处理数、最大系数差异项，或者这些知识依据来自哪里。`;
     }
 
     if (assistantScope === 'disease') {
@@ -3843,7 +3757,7 @@ export default function DIPAuditCenter() {
                                       四维 AI 推演依据与知识索引
                                     </h4>
                                     <span className="rounded border border-slate-600 bg-slate-900 px-2 py-1 font-mono text-[10px] text-slate-400">
-                                      Source: {item.aiReasoning.source === 'neo4j' ? 'Neo4j' : 'Mock'}
+                                      Source: Mock
                                     </span>
                                   </div>
 
